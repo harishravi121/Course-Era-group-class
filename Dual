@@ -1,0 +1,1387 @@
+
+
+
+
+
+
+Dual Student Reading & Assessment Portal
+
+:root {
+--bg: #f8fafc;
+--surface: #ffffff;
+--surface-muted: #f1f5f9;
+--border: #e2e8f0;
+--text: #0f172a;
+--text-muted: #475569;
+--text-light: #64748b;
+
+--student-a: #4f46e5;
+--student-a-light: #eef2ff;
+--student-a-border: #c7d2fe;
+
+--student-b: #0d9488;
+--student-b-light: #f0fdfa;
+--student-b-border: #99f6e4;
+
+--combined: #d97706;
+--combined-light: #fffbeb;
+--combined-border: #fde68a;
+
+--success: #16a34a;
+--success-light: #f0fdf4;
+--danger: #dc2626;
+--danger-light: #fef2f2;
+
+--radius: 14px;
+--radius-sm: 8px;
+--shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+--font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: var(--font);
+background-color: var(--bg);
+color: var(--text);
+line-height: 1.65;
+min-height: 100vh;
+-webkit-font-smoothing: antialiased;
+}
+
+/* Header & Step Navigation */
+header {
+background: var(--surface);
+border-bottom: 1px solid var(--border);
+position: sticky;
+top: 0;
+z-index: 40;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.header-inner {
+max-width: 1040px;
+margin: 0 auto;
+padding: 16px 20px 12px;
+}
+
+.brand-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+margin-bottom: 14px;
+flex-wrap: wrap;
+}
+
+.brand-title {
+font-size: 1.25rem;
+font-weight: 700;
+color: var(--text);
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.brand-icon {
+width: 34px;
+height: 34px;
+border-radius: 9px;
+background: linear-gradient(135deg, var(--student-a), var(--student-b));
+color: white;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-size: 1rem;
+}
+
+.brand-subtitle {
+font-size: 0.85rem;
+color: var(--text-light);
+}
+
+/* Stepper Tabs */
+.stepper {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 8px;
+}
+
+.step-tab {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 10px 12px;
+border-radius: var(--radius-sm);
+border: 1px solid var(--border);
+background: var(--surface);
+color: var(--text-muted);
+cursor: pointer;
+font-family: inherit;
+font-size: 0.875rem;
+font-weight: 600;
+transition: all 0.2s ease;
+text-align: left;
+}
+
+.step-tab:hover:not(:disabled) {
+background: var(--surface-muted);
+border-color: #cbd5e1;
+}
+
+.step-tab.active {
+border-color: var(--student-a);
+background: var(--student-a-light);
+color: var(--student-a);
+}
+
+.step-tab.active[data-step="3"] {
+border-color: var(--student-b);
+background: var(--student-b-light);
+color: var(--student-b);
+}
+
+.step-tab.active[data-step="4"] {
+border-color: var(--combined);
+background: var(--combined-light);
+color: #b45309;
+}
+
+.step-tab.completed .step-badge {
+background: var(--success);
+color: white;
+border-color: var(--success);
+}
+
+.step-badge {
+width: 24px;
+height: 24px;
+min-width: 24px;
+border-radius: 50%;
+border: 1.5px solid currentColor;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+font-size: 0.75rem;
+font-weight: 700;
+}
+
+.step-label {
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+/* Main Container */
+main {
+max-width: 1040px;
+margin: 24px auto 60px;
+padding: 0 20px;
+}
+
+.step-panel {
+display: none;
+animation: fadeIn 0.25s ease;
+}
+
+.step-panel.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(6px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 24px;
+box-shadow: var(--shadow);
+margin-bottom: 20px;
+}
+
+.section-header {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 16px;
+flex-wrap: wrap;
+margin-bottom: 18px;
+}
+
+.section-header h1 {
+font-size: 1.5rem;
+font-weight: 700;
+margin-bottom: 4px;
+}
+
+.section-header p {
+color: var(--text-muted);
+font-size: 0.95rem;
+}
+
+/* Progress Bar */
+.progress-wrap {
+margin-bottom: 20px;
+}
+
+.progress-meta {
+display: flex;
+justify-content: space-between;
+font-size: 0.82rem;
+font-weight: 600;
+color: var(--text-muted);
+margin-bottom: 6px;
+}
+
+.progress-track {
+height: 10px;
+background: var(--surface-muted);
+border-radius: 999px;
+overflow: hidden;
+}
+
+.progress-fill {
+height: 100%;
+border-radius: 999px;
+transition: width 0.4s ease;
+background: var(--student-a);
+}
+
+.progress-fill.b { background: var(--student-b); }
+.progress-fill.combined { background: var(--combined); }
+
+/* Paragraphs Grid */
+.paragraph-list {
+display: grid;
+gap: 14px;
+}
+
+.paragraph-card {
+border: 1px solid var(--border);
+border-radius: var(--radius-sm);
+padding: 18px 20px;
+background: var(--surface);
+display: flex;
+gap: 16px;
+align-items: flex-start;
+transition: border-color 0.2s, background 0.2s;
+}
+
+.paragraph-card.read {
+background: #f8fafc;
+border-color: #cbd5e1;
+}
+
+.para-num {
+width: 34px;
+height: 34px;
+min-width: 34px;
+border-radius: 9px;
+background: var(--surface-muted);
+color: var(--text);
+font-weight: 700;
+font-size: 0.95rem;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.paragraph-body {
+flex: 1;
+}
+
+.paragraph-body h3 {
+font-size: 1rem;
+font-weight: 700;
+margin-bottom: 4px;
+color: var(--text);
+}
+
+.paragraph-body p {
+font-size: 0.95rem;
+color: var(--text-muted);
+}
+
+.paragraph-body textarea {
+width: 100%;
+min-height: 90px;
+margin-top: 8px;
+padding: 10px;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+font-family: inherit;
+font-size: 0.92rem;
+resize: vertical;
+}
+
+.read-toggle {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-top: 10px;
+font-size: 0.82rem;
+font-weight: 600;
+color: var(--text-light);
+cursor: pointer;
+user-select: none;
+}
+
+.read-toggle input {
+accent-color: var(--success);
+width: 16px;
+height: 16px;
+cursor: pointer;
+}
+
+/* Buttons */
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 11px 20px;
+border-radius: var(--radius-sm);
+font-family: inherit;
+font-size: 0.92rem;
+font-weight: 600;
+cursor: pointer;
+border: 1px solid transparent;
+transition: all 0.18s ease;
+}
+
+.btn-primary-a {
+background: var(--student-a);
+color: white;
+}
+.btn-primary-a:hover { background: #4338ca; }
+
+.btn-primary-b {
+background: var(--student-b);
+color: white;
+}
+.btn-primary-b:hover { background: #0f766e; }
+
+.btn-combined {
+background: var(--combined);
+color: white;
+}
+.btn-combined:hover { background: #b45309; }
+
+.btn-secondary {
+background: var(--surface);
+color: var(--text);
+border-color: #cbd5e1;
+}
+.btn-secondary:hover { background: var(--surface-muted); }
+
+.btn-danger-outline {
+background: var(--surface);
+color: var(--danger);
+border-color: #fecaca;
+}
+.btn-danger-outline:hover { background: var(--danger-light); }
+
+.btn-sm {
+padding: 7px 13px;
+font-size: 0.82rem;
+}
+
+.actions-bar {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+margin-top: 20px;
+}
+
+/* Student Name Banner */
+.student-banner {
+border-radius: var(--radius-sm);
+padding: 16px 20px;
+margin-bottom: 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.student-banner.a {
+background: var(--student-a-light);
+border: 1px solid var(--student-a-border);
+}
+
+.student-banner.b {
+background: var(--student-b-light);
+border: 1px solid var(--student-b-border);
+}
+
+.name-input-group {
+display: flex;
+align-items: center;
+gap: 10px;
+flex-wrap: wrap;
+}
+
+.name-input-group label {
+font-size: 0.88rem;
+font-weight: 700;
+}
+
+.name-input-group input {
+padding: 8px 12px;
+border-radius: 7px;
+border: 1px solid #cbd5e1;
+font-family: inherit;
+font-size: 0.92rem;
+font-weight: 600;
+min-width: 190px;
+background: white;
+}
+
+/* Questions */
+.question-card {
+border: 1px solid var(--border);
+border-radius: var(--radius-sm);
+padding: 18px 20px;
+margin-bottom: 14px;
+background: var(--surface);
+transition: border-color 0.2s, background 0.2s;
+}
+
+.question-card.unanswered-error {
+border-color: var(--danger);
+background: var(--danger-light);
+}
+
+.q-title {
+font-weight: 600;
+font-size: 0.96rem;
+margin-bottom: 12px;
+display: flex;
+gap: 10px;
+align-items: flex-start;
+}
+
+.q-badge {
+font-size: 0.72rem;
+font-weight: 700;
+padding: 3px 8px;
+border-radius: 999px;
+background: var(--surface-muted);
+color: var(--text-muted);
+white-space: nowrap;
+margin-top: 2px;
+}
+
+.options-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+gap: 10px;
+}
+
+.option-label {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 11px 14px;
+border: 1.5px solid var(--border);
+border-radius: 8px;
+cursor: pointer;
+font-size: 0.9rem;
+transition: all 0.15s ease;
+background: white;
+}
+
+.option-label:hover {
+border-color: #94a3b8;
+background: var(--bg);
+}
+
+.option-label input[type="radio"] {
+accent-color: var(--student-a);
+width: 16px;
+height: 16px;
+cursor: pointer;
+}
+
+.test-b .option-label input[type="radio"] {
+accent-color: var(--student-b);
+}
+
+.option-label.selected-a {
+border-color: var(--student-a);
+background: var(--student-a-light);
+font-weight: 600;
+}
+
+.option-label.selected-b {
+border-color: var(--student-b);
+background: var(--student-b-light);
+font-weight: 600;
+}
+
+/* Alert / Confirmation Boxes */
+.alert-box {
+padding: 14px 18px;
+border-radius: var(--radius-sm);
+font-size: 0.9rem;
+margin-bottom: 16px;
+display: none;
+}
+
+.alert-box.show { display: block; }
+.alert-box.error {
+background: var(--danger-light);
+border: 1px solid #fecaca;
+color: #991b1b;
+}
+
+.completion-card {
+text-align: center;
+padding: 36px 24px;
+border-radius: var(--radius);
+border: 1px solid var(--border);
+background: var(--surface);
+}
+
+.completion-icon {
+width: 58px;
+height: 58px;
+border-radius: 50%;
+background: var(--success-light);
+color: var(--success);
+font-size: 1.8rem;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 14px;
+border: 2px solid #bbf7d0;
+}
+
+.completion-card h2 {
+font-size: 1.4rem;
+margin-bottom: 8px;
+}
+
+.completion-card p {
+color: var(--text-muted);
+max-width: 500px;
+margin: 0 auto 22px;
+}
+
+/* Results Dashboard */
+.stats-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 14px;
+margin-bottom: 22px;
+}
+
+.stat-card {
+border-radius: var(--radius);
+padding: 20px;
+border: 1px solid var(--border);
+background: var(--surface);
+box-shadow: var(--shadow);
+}
+
+.stat-card.a { border-top: 4px solid var(--student-a); }
+.stat-card.b { border-top: 4px solid var(--student-b); }
+.stat-card.combined { border-top: 4px solid var(--combined); }
+.stat-card.avg { border-top: 4px solid #6366f1; }
+
+.stat-label {
+font-size: 0.8rem;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.04em;
+color: var(--text-light);
+margin-bottom: 6px;
+}
+
+.stat-value {
+font-size: 1.85rem;
+font-weight: 800;
+color: var(--text);
+line-height: 1.1;
+}
+
+.stat-sub {
+font-size: 0.88rem;
+font-weight: 600;
+color: var(--text-muted);
+margin-top: 6px;
+}
+
+/* Table */
+.table-wrap {
+overflow-x: auto;
+border: 1px solid var(--border);
+border-radius: var(--radius-sm);
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 0.88rem;
+min-width: 680px;
+}
+
+th, td {
+padding: 12px 14px;
+text-align: left;
+border-bottom: 1px solid var(--border);
+vertical-align: top;
+}
+
+th {
+background: var(--surface-muted);
+font-weight: 700;
+color: var(--text);
+font-size: 0.8rem;
+text-transform: uppercase;
+letter-spacing: 0.03em;
+}
+
+tr:last-child td { border-bottom: none; }
+
+.status-pill {
+display: inline-flex;
+align-items: center;
+gap: 4px;
+padding: 3px 9px;
+border-radius: 999px;
+font-size: 0.78rem;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.status-pill.correct {
+background: var(--success-light);
+color: var(--success);
+}
+
+.status-pill.wrong {
+background: var(--danger-light);
+color: var(--danger);
+}
+
+.status-pill.pair-2 { background: #dcfce7; color: #166534; }
+.status-pill.pair-1 { background: #fef3c7; color: #92400e; }
+.status-pill.pair-0 { background: #fee2e2; color: #991b1b; }
+
+.answer-detail {
+font-size: 0.78rem;
+color: var(--text-light);
+margin-top: 4px;
+}
+
+.empty-state {
+text-align: center;
+padding: 40px 20px;
+color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+.stepper {
+grid-template-columns: repeat(2, 1fr);
+}
+.stats-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+}
+
+@media (max-width: 520px) {
+.stepper {
+grid-template-columns: 1fr;
+}
+.stats-grid {
+grid-template-columns: 1fr;
+}
+.card {
+padding: 18px;
+}
+}
+
+/* Print Styles */
+@media print {
+header, .no-print {
+display: none !important;
+}
+body {
+background: white;
+}
+.card, .stat-card {
+box-shadow: none;
+border: 1px solid #cbd5e1;
+}
+main {
+margin: 0;
+max-width: 100%;
+}
+}
+
+
+
+
+
+
+
+
+A+B
+
+Dual Student Reading & Assessment Portal
+Topic: Space Exploration and the Solar System
+
+
+Reset All
+
+
+
+
+1
+Read Content (10)
+
+
+2
+Student A Test
+
+
+3
+Student B Test
+
+
+4
+Cumulative Results
+
+
+
+
+
+
+
+
+
+
+
+Step 1: Shared Reading Section
+Read all 10 numbered paragraphs carefully. Both students may read together or sequentially before taking their separate tests.
+
+
+Edit Paragraphs
+Mark All Read
+
+
+
+
+
+Reading Progress
+0 / 10 paragraphs checked
+
+
+
+
+
+
+
+
+
+Ready? Student A will take their test first while Student B waits.
+Proceed to Student A Test →
+
+
+
+
+
+
+
+
+
+Step 2: Student A Test
+Answer all 10 multiple-choice questions based on the 10 paragraphs. Correct answers stay hidden until Student B also finishes.
+
+
+
+
+
+Student A Name:
+
+
+0 / 10 answered
+
+
+
+
+
+
+← Back to Reading
+Submit Student A Test
+
+
+
+
+✓
+Student A Test Submitted!
+Your score has been recorded and locked. Correct answers are hidden so Student B doesn't see spoilers. Please hand the device over to Student B.
+
+Start Student B Test →
+
+
+
+
+
+
+
+
+
+Step 3: Student B Test
+This is a parallel set of 10 different questions covering the same 10 paragraphs.
+
+
+
+
+
+Student B Name:
+
+
+0 / 10 answered
+
+
+
+
+
+
+← Back to Reading
+Submit Student B Test & View Results
+
+
+
+
+✓
+Student B Test Submitted!
+Both students have completed their assessments. Click below to view the cumulative report comparing and combining both scores.
+View Cumulative Results →
+
+
+
+
+
+
+Cumulative Results Not Ready Yet
+Both Student A and Student B must complete their tests before the combined report is revealed.
+
+Go to Student A Test
+Go to Student B Test
+
+
+
+
+
+
+
+Step 4: Cumulative Results Dashboard
+Combined performance report for Student A & Student B.
+
+
+Print Report
+Retake / Reset All
+
+
+
+
+
+Student A Score
+0 / 10
+0%
+
+
+Student B Score
+0 / 10
+0%
+
+
+Combined Score
+0 / 20
+0%
+
+
+Class / Pair Average
+0%
+0.0 / 10 avg
+
+
+
+
+
+
+
+Student A
+0 / 10 (0%)
+
+
+
+
+
+
+
+Student B
+0 / 10 (0%)
+
+
+
+
+
+
+
+Combined Total
+0 / 20 (0%)
+
+
+
+
+
+
+
+Paragraph-by-Paragraph Comparison
+
+
+
+
+Paragraph
+Student A Result
+Student B Result
+Combined
+
+
+
+
+
+
+
+
+
+
+
+// --- CONTENT DATA (10 Paragraphs on Space Exploration & the Solar System) ---
+const initialParagraphs = [
+{
+title: "The Sun: Heart of the Solar System",
+text: "The Sun is a massive yellow dwarf star located at the center of our solar system. It contains about 99.86% of the entire solar system's mass. Through nuclear fusion in its core, the Sun converts hydrogen into helium, releasing immense light and heat that make life on Earth possible."
+},
+{
+title: "Mercury: The Swift Inner Planet",
+text: "Mercury is the smallest planet in the solar system and the closest to the Sun. Because it has almost no atmosphere to trap heat, its temperatures swing wildly from scorching daytime highs of 430°C to freezing nights around -180°C. It completes one orbit around the Sun in just 88 Earth days."
+},
+{
+title: "Venus: Earth's Superheated Twin",
+text: "Venus is similar in size to Earth, yet its thick atmosphere of carbon dioxide creates a runaway greenhouse effect. This makes Venus the hottest planet in the solar system, with surface temperatures hot enough to melt lead. Uniquely, Venus rotates backwards compared to most other planets."
+},
+{
+title: "Earth: The Living World",
+text: "Earth is the third planet from the Sun and the only known world to support life. About 71% of its surface is covered by liquid water, which regulates temperature and sustains ecosystems. Its protective magnetic field shields organisms from harmful solar radiation."
+},
+{
+title: "Mars: The Red Planet",
+text: "Mars gets its distinctive reddish color from iron oxide, or rust, in its soil. It is home to Olympus Mons, the largest volcano in the solar system, and Valles Marineris, a vast canyon system. Robotic rovers like Perseverance have been exploring Mars to search for signs of ancient microbial life."
+},
+{
+title: "Jupiter: The Gas Giant King",
+text: "Jupiter is the largest planet in our solar system, more than twice as massive as all the other planets combined. It is famous for its Great Red Spot, a giant storm larger than Earth that has raged for centuries. Jupiter also possesses more than 90 known moons, including Europa and Ganymede."
+},
+{
+title: "Saturn: The Ringed Jewel",
+text: "Saturn is best known for its dazzling ring system, which is composed mainly of billions of ice and rock particles ranging from tiny grains to house-sized boulders. Despite its enormous size, Saturn is less dense than liquid water. Its largest moon, Titan, has a thick atmosphere and liquid methane lakes."
+},
+{
+title: "Uranus and Neptune: The Ice Giants",
+text: "Uranus and Neptune are called ice giants because their interiors contain heavy elements like water, ammonia, and methane ices. Uranus is unique for rotating almost completely on its side, with an axial tilt of about 98 degrees. Neptune, the farthest major planet, experiences the fastest sustained winds in the solar system."
+},
+{
+title: "The Asteroid Belt and Dwarf Planets",
+text: "Between Mars and Jupiter lies the Asteroid Belt, a vast region filled with rocky remnants left over from the formation of the solar system. Beyond Neptune sits the Kuiper Belt, home to icy bodies including the dwarf planet Pluto. In 2006, Pluto was reclassified from a major planet to a dwarf planet."
+},
+{
+title: "Humanity's Journey into Space",
+text: "Human space exploration began in 1957 with the launch of Sputnik 1, the first artificial satellite. In 1969, NASA's Apollo 11 mission landed the first humans on the Moon. Today, space agencies and private companies collaborate on the International Space Station and prepare for future crewed missions to Mars."
+}
+];
+
+// --- STUDENT A QUESTIONS (1 per paragraph) ---
+const questionsA = [
+{ q: "Roughly what percentage of the solar system's total mass is contained in the Sun?", options: ["50%", "75.4%", "99.86%", "88.2%"], answer: 2 },
+{ q: "How long does it take Mercury to complete one orbit around the Sun?", options: ["88 Earth days", "225 Earth days", "365 Earth days", "430 Earth days"], answer: 0 },
+{ q: "Which gas makes up Venus's thick atmosphere and causes its runaway greenhouse effect?", options: ["Nitrogen", "Carbon dioxide", "Oxygen", "Methane"], answer: 1 },
+{ q: "What percentage of Earth's surface is covered by liquid water?", options: ["51%", "62%", "71%", "84%"], answer: 2 },
+{ q: "What gives Mars its distinctive reddish color?", options: ["Sulfur clouds", "Volcanic lava", "Iron oxide (rust)", "Red ice"], answer: 2 },
+{ q: "What is Jupiter's famous Great Red Spot?", options: ["A massive volcano", "A giant long-lasting storm", "A liquid ocean", "A ring of asteroids"], answer: 1 },
+{ q: "What are Saturn's rings primarily made of?", options: ["Gas clouds", "Ice and rock particles", "Liquid metal", "Volcanic ash"], answer: 1 },
+{ q: "What is unique about the axial tilt of Uranus?", options: ["It has no tilt at all", "It rotates almost completely on its side (~98°)", "It spins twice as fast as Earth", "It tilts at exactly 23.5°"], answer: 1 },
+{ q: "Where is the Asteroid Belt located?", options: ["Between Earth and Mars", "Between Mars and Jupiter", "Beyond Neptune", "Inside Saturn's rings"], answer: 1 },
+{ q: "In what year did the Apollo 11 mission land the first humans on the Moon?", options: ["1957", "1961", "1969", "1975"], answer: 2 }
+];
+
+// --- STUDENT B PARALLEL QUESTIONS (Different questions, same 10 paragraphs) ---
+const questionsB = [
+{ q: "Through what process does the Sun convert hydrogen into helium in its core?", options: ["Nuclear fission", "Nuclear fusion", "Combustion", "Photosynthesis"], answer: 1 },
+{ q: "Why do Mercury's temperatures swing so wildly between day and night?", options: ["It has too many oceans", "It rotates on its side", "It has almost no atmosphere to trap heat", "It is covered in iron oxide"], answer: 2 },
+{ q: "What is unusual about how Venus rotates compared to most other planets?", options: ["It does not rotate at all", "It rotates backwards", "It rotates in 2 hours", "It wobbles every month"], answer: 1 },
+{ q: "What shields living organisms on Earth from harmful solar radiation?", options: ["Its magnetic field", "Its ocean tides", "The Asteroid Belt", "Its high density"], answer: 0 },
+{ q: "What is the name of the largest volcano in the solar system, located on Mars?", options: ["Valles Marineris", "Mount Everest", "Olympus Mons", "Europa Peak"], answer: 2 },
+{ q: "Approximately how many known moons does Jupiter possess?", options: ["12", "27", "54", "More than 90"], answer: 3 },
+{ q: "Which statement is true about Saturn's density and its moon Titan?", options: ["Saturn is less dense than liquid water", "Saturn is the densest planet", "Titan has no atmosphere", "Titan is covered in water oceans"], answer: 0 },
+{ q: "Which planet experiences the fastest sustained winds in the solar system?", options: ["Uranus", "Neptune", "Saturn", "Mercury"], answer: 1 },
+{ q: "In what year was Pluto reclassified as a dwarf planet?", options: ["1999", "2001", "2006", "2012"], answer: 2 },
+{ q: "What was the name of the first artificial satellite launched in 1957?", options: ["Apollo 11", "Perseverance", "Voyager 1", "Sputnik 1"], answer: 3 }
+];
+
+// --- STATE ---
+let paragraphs = JSON.parse(JSON.stringify(initialParagraphs));
+let readStatus = new Array(10).fill(false);
+let editMode = false;
+
+let studentA = { name: "Student A", answers: new Array(10).fill(null), submitted: false, score: 0 };
+let studentB = { name: "Student B", answers: new Array(10).fill(null), submitted: false, score: 0 };
+
+// --- NAVIGATION ---
+function goToStep(stepNum) {
+document.querySelectorAll(".step-panel").forEach(p => p.classList.remove("active"));
+document.querySelectorAll(".step-tab").forEach(t => t.classList.remove("active"));
+
+document.getElementById(`step-${stepNum}`).classList.add("active");
+document.querySelector(`.step-tab[data-step="${stepNum}"]`).classList.add("active");
+
+if (stepNum === 4) {
+renderResults();
+}
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateStepBadges() {
+const allRead = readStatus.every(Boolean);
+toggleTabComplete(1, allRead, "1");
+toggleTabComplete(2, studentA.submitted, "2");
+toggleTabComplete(3, studentB.submitted, "3");
+toggleTabComplete(4, studentA.submitted && studentB.submitted, "4");
+}
+
+function toggleTabComplete(step, isDone, numText) {
+const tab = document.querySelector(`.step-tab[data-step="${step}"]`);
+const badge = document.getElementById(`badge-${step}`);
+if (isDone) {
+tab.classList.add("completed");
+badge.innerHTML = "✓";
+} else {
+tab.classList.remove("completed");
+badge.textContent = numText;
+}
+}
+
+// --- STEP 1: RENDER PARAGRAPHS ---
+function renderParagraphs() {
+const list = document.getElementById("paragraph-list");
+list.innerHTML = "";
+
+paragraphs.forEach((item, idx) => {
+const card = document.createElement("div");
+card.className = `paragraph-card ${readStatus[idx] ? "read" : ""}`;
+
+card.innerHTML = `
+${idx + 1}
+
+${escapeHtml(item.title)}
+${editMode
+? `${escapeHtml(item.text)}`
+: `${escapeHtml(item.text)}`
+}
+
+
+Mark paragraph ${idx + 1} as read
+
+
+`;
+list.appendChild(card);
+});
+
+const count = readStatus.filter(Boolean).length;
+document.getElementById("reading-progress-text").textContent = `${count} / 10 paragraphs checked`;
+document.getElementById("reading-progress-fill").style.width = `${count * 10}%`;
+updateStepBadges();
+}
+
+function toggleRead(idx, checked) {
+readStatus[idx] = checked;
+renderParagraphs();
+}
+
+function markAllRead() {
+readStatus = readStatus.map(() => true);
+renderParagraphs();
+}
+
+function toggleEditParagraphs() {
+editMode = !editMode;
+document.getElementById("toggle-edit-btn").textContent = editMode ? "Save & Done Editing" : "Edit Paragraphs";
+renderParagraphs();
+}
+
+function updateParagraphText(idx, val) {
+paragraphs[idx].text = val;
+}
+
+// --- STEP 2 & 3: RENDER QUESTIONS ---
+function renderQuestions(studentKey) {
+const isA = studentKey === "A";
+const container = document.getElementById(isA ? "questions-a" : "questions-b");
+const qList = isA ? questionsA : questionsB;
+const state = isA ? studentA : studentB;
+
+container.innerHTML = "";
+qList.forEach((item, idx) => {
+const card = document.createElement("div");
+card.className = "question-card";
+card.id = `qcard-${studentKey}-${idx}`;
+
+const optionsHtml = item.options.map((opt, optIdx) => {
+const isSelected = state.answers[idx] === optIdx;
+const selectedClass = isSelected ? (isA ? "selected-a" : "selected-b") : "";
+return `
+
+
+${String.fromCharCode(65 + optIdx)}. ${escapeHtml(opt)}
+
+`;
+}).join("");
+
+card.innerHTML = `
+
+Paragraph ${idx + 1}
+${idx + 1}. ${escapeHtml(item.q)}
+
+${optionsHtml}
+`;
+container.appendChild(card);
+});
+
+updateAnsweredCount(studentKey);
+}
+
+function selectAnswer(studentKey, qIdx, optIdx) {
+const state = studentKey === "A" ? studentA : studentB;
+state.answers[qIdx] = optIdx;
+
+const card = document.getElementById(`qcard-${studentKey}-${qIdx}`);
+card.classList.remove("unanswered-error");
+
+const labels = card.querySelectorAll(".option-label");
+labels.forEach((lbl, i) => {
+lbl.classList.remove("selected-a", "selected-b");
+if (i === optIdx) {
+lbl.classList.add(studentKey === "A" ? "selected-a" : "selected-b");
+}
+});
+
+updateAnsweredCount(studentKey);
+}
+
+function updateAnsweredCount(studentKey) {
+const state = studentKey === "A" ? studentA : studentB;
+const count = state.answers.filter(a => a !== null).length;
+document.getElementById(`${studentKey.toLowerCase()}-answered-count`).textContent = `${count} / 10 answered`;
+}
+
+// --- SUBMIT TEST ---
+function submitTest(studentKey) {
+const isA = studentKey === "A";
+const state = isA ? studentA : studentB;
+const qList = isA ? questionsA : questionsB;
+const errBox = document.getElementById(isA ? "error-a" : "error-b");
+
+// Capture name
+const nameInput = document.getElementById(isA ? "student-a-name" : "student-b-name").value.trim();
+state.name = nameInput || (isA ? "Student A" : "Student B");
+
+// Validate all 10 answered
+const unanswered = [];
+state.answers.forEach((ans, idx) => {
+const card = document.getElementById(`qcard-${studentKey}-${idx}`);
+if (ans === null) {
+unanswered.push(idx + 1);
+card.classList.add("unanswered-error");
+} else {
+card.classList.remove("unanswered-error");
+}
+});
+
+if (unanswered.length > 0) {
+errBox.textContent = `Please answer all 10 questions before submitting. Unanswered: Question(s) ${unanswered.join(", ")}.`;
+errBox.classList.add("show");
+document.getElementById(`qcard-${studentKey}-${unanswered[0] - 1}`).scrollIntoView({ behavior: "smooth", block: "center" });
+return;
+}
+
+errBox.classList.remove("show");
+
+// Calculate score
+let score = 0;
+qList.forEach((q, idx) => {
+if (state.answers[idx] === q.answer) score++;
+});
+
+state.score = score;
+state.submitted = true;
+updateStepBadges();
+
+// Lock form & show confirmation
+document.getElementById(isA ? "student-a-form-wrap" : "student-b-form-wrap").style.display = "none";
+document.getElementById(isA ? "student-a-complete" : "student-b-complete").style.display = "block";
+
+if (isA) {
+document.getElementById("a-complete-title").textContent = `${state.name}'s Test Submitted!`;
+document.getElementById("a-complete-msg").textContent =
+`${state.name}'s score (${score} / 10) has been recorded and locked. Correct answers stay hidden so Student B doesn't see spoilers.`;
+} else {
+document.getElementById("b-complete-title").textContent = `${state.name}'s Test Submitted!`;
+// Automatically navigate to cumulative results if A is already done
+if (studentA.submitted) {
+goToStep(4);
+}
+}
+}
+
+// --- STEP 4: RENDER CUMULATIVE RESULTS ---
+function renderResults() {
+const incomplete = document.getElementById("results-incomplete");
+const dashboard = document.getElementById("results-dashboard");
+
+if (!studentA.submitted || !studentB.submitted) {
+incomplete.style.display = "block";
+dashboard.style.display = "none";
+return;
+}
+
+incomplete.style.display = "none";
+dashboard.style.display = "block";
+
+const pctA = Math.round((studentA.score / 10) * 100);
+const pctB = Math.round((studentB.score / 10) * 100);
+const combinedScore = studentA.score + studentB.score;
+const pctCombined = Math.round((combinedScore / 20) * 100);
+const avgOutOf10 = (combinedScore / 2).toFixed(1);
+
+document.getElementById("res-pair-names").textContent = `${studentA.name} & ${studentB.name}`;
+
+document.getElementById("stat-label-a").textContent = `${studentA.name} Score`;
+document.getElementById("stat-score-a").textContent = `${studentA.score} / 10`;
+document.getElementById("stat-pct-a").textContent = `${pctA}%`;
+
+document.getElementById("stat-label-b").textContent = `${studentB.name} Score`;
+document.getElementById("stat-score-b").textContent = `${studentB.score} / 10`;
+document.getElementById("stat-pct-b").textContent = `${pctB}%`;
+
+document.getElementById("stat-score-combined").textContent = `${combinedScore} / 20`;
+document.getElementById("stat-pct-combined").textContent = `${pctCombined}%`;
+
+document.getElementById("stat-avg-pct").textContent = `${pctCombined}%`;
+document.getElementById("stat-avg-sub").textContent = `${avgOutOf10} / 10 average`;
+
+// Progress bars
+document.getElementById("bar-label-a").textContent = studentA.name;
+document.getElementById("bar-text-a").textContent = `${studentA.score} / 10 (${pctA}%)`;
+document.getElementById("bar-fill-a").style.width = `${pctA}%`;
+
+document.getElementById("bar-label-b").textContent = studentB.name;
+document.getElementById("bar-text-b").textContent = `${studentB.score} / 10 (${pctB}%)`;
+document.getElementById("bar-fill-b").style.width = `${pctB}%`;
+
+document.getElementById("bar-text-combined").textContent = `${combinedScore} / 20 (${pctCombined}%)`;
+document.getElementById("bar-fill-combined").style.width = `${pctCombined}%`;
+
+// Table headers
+document.getElementById("th-student-a").textContent = `${studentA.name} Result`;
+document.getElementById("th-student-b").textContent = `${studentB.name} Result`;
+
+// Table rows
+const tbody = document.getElementById("comparison-tbody");
+tbody.innerHTML = "";
+
+for (let i = 0; i
+Paragraph ${i + 1}
+${escapeHtml(paragraphs[i].title)}
+
+
+
+${correctA ? "✓ Correct" : "✗ Incorrect"}
+
+
+Correct: ${String.fromCharCode(65 + qa.answer)}. ${escapeHtml(qa.options[qa.answer])}
+${!correctA ? `Selected: ${String.fromCharCode(65 + studentA.answers[i])}. ${escapeHtml(qa.options[studentA.answers[i]])}` : ""}
+
+
+
+
+${correctB ? "✓ Correct" : "✗ Incorrect"}
+
+
+Correct: ${String.fromCharCode(65 + qb.answer)}. ${escapeHtml(qb.options[qb.answer])}
+${!correctB ? `Selected: ${String.fromCharCode(65 + studentB.answers[i])}. ${escapeHtml(qb.options[studentB.answers[i]])}` : ""}
+
+
+
+${pairPts} / 2
+
+`;
+tbody.appendChild(tr);
+}
+}
+
+// --- RESET ALL ---
+function resetAll() {
+readStatus = new Array(10).fill(false);
+studentA = { name: "Student A", answers: new Array(10).fill(null), submitted: false, score: 0 };
+studentB = { name: "Student B", answers: new Array(10).fill(null), submitted: false, score: 0 };
+
+document.getElementById("student-a-name").value = "Student A";
+document.getElementById("student-b-name").value = "Student B";
+
+document.getElementById("student-a-form-wrap").style.display = "block";
+document.getElementById("student-a-complete").style.display = "none";
+document.getElementById("student-b-form-wrap").style.display = "block";
+document.getElementById("student-b-complete").style.display = "none";
+
+document.getElementById("error-a").classList.remove("show");
+document.getElementById("error-b").classList.remove("show");
+
+renderParagraphs();
+renderQuestions("A");
+renderQuestions("B");
+updateStepBadges();
+goToStep(1);
+}
+
+function escapeHtml(str) {
+return String(str)
+.replace(/&/g, "&")
+.replace(//g, ">")
+.replace(/"/g, """);
+}
+
+// --- INIT ---
+renderParagraphs();
+renderQuestions("A");
+renderQuestions("B");
+updateStepBadges();
+
+
+•••
